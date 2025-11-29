@@ -1,0 +1,15 @@
+#ignore python cache files
+__pycache__/
+*.pyc
+
+#ignore virtual env
+venv/
+
+#ignore environment variable file
+.env
+
+#ignore syste,/IDE files
+.DS_Store
+*.log
+.idea/
+.vscode/
