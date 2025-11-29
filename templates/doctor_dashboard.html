@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f0f2f5; margin:0; }
+        header { background:#2c3e50; color:#fff; padding:15px 20px; }
+        .logout { float:right; color:#fff; text-decoration:none; font-weight:bold; }
+        .container { padding:20px; }
+        .card { background:#fff; padding:15px; margin-bottom:20px; border-radius:6px;
+                box-shadow:0 0 6px rgba(0,0,0,0.15); }
+        table { width:100%; border-collapse:collapse; margin-top:8px; }
+        th, td { border:1px solid #ccc; padding:6px; text-align:center; }
+        .btn { padding:6px 10px; border:none; border-radius:4px; cursor:pointer; }
+        .update { background:#ffc107; }
+        .complete { background:#28a745; color:white; }
+        .cancel { background:#dc3545; color:white; }
+        .view { background:#007bff; color:white; }
+        .availability { background:#17a2b8; color:white; margin-top:8px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a class="logout" href="{{ url_for('routes.logout') }}">Logout</a>
+    <h2>Welcome Dr. {{ doctor_name }} ({{ specialization }})</h2>
+</header>
+
+<div class="container">
+
+    <!-- UPCOMING APPOINTMENTS -->
+    <div class="card">
+        <h3>Upcoming Appointments</h3>
+        <table>
+            <tr>
+                <th>Sr. No.</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Patient History</th>
+                <th>Actions</th>
+            </tr>
+            {% for app in upcoming %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ app.patient_name }}</td>
+                <td>{{ app.date }}</td>
+                <td>{{ app.time }}</td>
+                <td>{{ app.status }}</td>
+                <td>
+                    <a href="{{ url_for('routes.doctor_view_history', patient_id=app.patient_id) }}">
+                        <button class="btn view">view</button>
+                    </a>
+                </td>
+                <td>
+                    <!-- Update history -->
+                    <a href="{{ url_for('routes.doctor_update_history', appointment_id=app.id) }}">
+                        <button class="btn update">update</button>
+                    </a>
+
+                    <!-- Mark as complete -->
+                    <form method="POST" action="{{ url_for('routes.doctor_mark_complete') }}" style="display:inline;">
+                        <input type="hidden" name="appointment_id" value="{{ app.id }}">
+                        <button class="btn complete">mark as complete</button>
+                    </form>
+
+                    <!-- Cancel -->
+                    <form method="POST" action="{{ url_for('routes.doctor_cancel') }}" style="display:inline;">
+                        <input type="hidden" name="appointment_id" value="{{ app.id }}">
+                        <button class="btn cancel">cancel</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7">No appointments found.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- ASSIGNED PATIENTS -->
+    <div class="card">
+        <h3>Assigned Patients</h3>
+        {% for p in patients %}
+        <div style="margin:5px 0;">
+            {{ p.name }}
+            <a href="{{ url_for('routes.doctor_view_history', patient_id=p.id) }}">
+                <button class="btn view">view</button>
+            </a>
+        </div>
+        {% else %}
+        <p>No assigned patients yet.</p>
+        {% endfor %}
+    </div>
+
+    <!-- AVAILABILITY BUTTON -->
+    <div class="card">
+        <h3>Availability</h3>
+        <p>Provide / update your availability for the next 7 days.</p>
+        <a href="{{ url_for('routes.doctor_availability') }}">
+            <button class="btn availability">Provide Availability</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

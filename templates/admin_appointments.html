@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Appointments</title>
+<style>
+body { font-family:Arial;background:#f0f2f5 }
+header { background:#2c3e50;color:white;padding:15px 20px }
+.container { padding:20px }
+.card { background:white;padding:15px;margin-bottom:20px;border-radius:6px;
+        box-shadow:0 0 6px rgba(0,0,0,.15) }
+table { width:100%; border-collapse:collapse }
+th,td { border:1px solid #ccc; padding:8px; text-align:center }
+.btn { padding:6px 12px; border:none; border-radius:4px; cursor:pointer }
+.view { background:#2c3e50; color:white }
+.back { background:#2c3e50; color:white }
+</style>
+</head>
+<body>
+
+<header><h2>Appointments</h2></header>
+<div class="container">
+
+<div class="card">
+<h3>Upcoming Appointments</h3>
+<table>
+<tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Dept</th><th>History</th></tr>
+{% for a in upcoming %}
+<tr>
+  <td>{{ a.id }}</td>
+  <td>{{ a.patient }}</td>
+  <td>{{ a.doctor }}</td>
+  <td>{{ a.department }}</td>
+  <td><a href="{{ url_for('routes.admin_appointments', history=a.patient_id) }}"><button class="btn view">view</button></a></td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% if history_records %}
+<div class="card">
+<h3>Patient History</h3>
+<table>
+<tr><th>Visit</th><th>Diagnosis</th><th>Prescription</th><th>Medicine</th><th>Date</th></tr>
+{% for r in history_records %}
+<tr>
+  <td>{{ loop.index }}</td>
+  <td>{{ r.diagnosis }}</td>
+  <td>{{ r.prescription }}</td>
+  <td>{{ r.medicine }}</td>
+  <td>{{ r.date }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+
+<a href="{{ url_for('routes.admin_dashboard') }}"><button class="btn back">back</button></a>
+</div>
+</body>
+</html>

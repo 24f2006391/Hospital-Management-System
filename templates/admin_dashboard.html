@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; margin: 0 }
+        header { background: #2c3e50; color: #fff; padding: 15px 22px; }
+        a { text-decoration: none }
+        .logout { float: right; color: #fff; font-weight: bold }
+        .container { padding: 22px }
+        .card { background: #fff; padding: 16px; margin-bottom: 16px; border-radius: 6px;
+                box-shadow: 0 0 6px rgba(0,0,0,0.15) }
+        .btn { padding: 8px 16px; border: none; cursor: pointer; border-radius: 5px;
+               background: #2c3e50; color: #fff; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="{{ url_for('routes.logout') }}" class="logout">Logout</a>
+    <h2>Welcome Admin</h2>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Quick Statistics</h3>
+        <p>Total Doctors: <b>{{ total_doctors }}</b></p>
+        <p>Total Patients: <b>{{ total_patients }}</b></p>
+        <p>Total Appointments: <b>{{ total_appointments }}</b></p>
+    </div>
+
+    <div class="card">
+        <h3>Manage</h3>
+        <a href="{{ url_for('routes.admin_doctors') }}"><button class="btn">Doctors</button></a>
+        <a href="{{ url_for('routes.admin_patients') }}"><button class="btn">Patients</button></a>
+        <a href="{{ url_for('routes.admin_appointments') }}"><button class="btn">Appointments</button></a>
+    </div>
+
+</div>
+</body>
+</html>

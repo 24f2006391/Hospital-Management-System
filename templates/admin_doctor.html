@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Doctors</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; margin: 0 }
+        header { background: #2c3e50; color:white; padding: 15px 20px; }
+        .container { padding: 22px }
+        .card { background:#fff; padding:16px; margin-bottom:18px; border-radius:6px;
+                box-shadow:0 0 6px rgba(0,0,0,0.15) }
+        input { width: 250px; padding: 6px; margin: 5px 0 }
+        .btn { padding: 6px 12px; border: none; border-radius: 4px; cursor:pointer; }
+        .edit { background: orange; }
+        .delete { background: red; color:white }
+        .blacklist { background: gray; color:white }
+        .create { background: green; color:white }
+        .back { background: #2c3e50; color:white }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Manage Doctors</h2>
+</header>
+<div class="container">
+
+    <!-- ADD or EDIT -->
+    <div class="card">
+        <h3>Add / Update Doctor</h3>
+        <form action="{{ url_for('routes.admin_save_doctor') }}" method="POST">
+            <input type="hidden" name="doctor_id" value="{{ doctor_id }}"><br>
+            <input type="text" name="name" value="{{ form_name }}" placeholder="Doctor Name" required><br>
+            <input type="email" name="email" value="{{ form_email }}" placeholder="Email" required><br>
+            <input type="text" name="specialization" value="{{ form_specialization }}" placeholder="Specialization" required><br>
+            <input type="password" name="password" placeholder="Password (only when creating or changing)">
+            <button class="btn create">Save</button>
+        </form>
+    </div>
+
+    <!-- DOCTOR LIST -->
+    <div class="card">
+        <h3>Registered Doctors</h3>
+        {% for d in doctors %}
+        <div style="margin:6px 0">
+            Dr. {{ d.name }} — {{ d.specialization }}
+            <a href="{{ url_for('routes.admin_edit_doctor', uid=d.id) }}"><button class="btn edit">edit</button></a>
+            <form action="{{ url_for('routes.admin_delete_doctor') }}" method="POST" style="display:inline;">
+                <input type="hidden" name="user_id" value="{{ d.id }}">
+                <button class="btn delete">delete</button>
+            </form>
+            <button class="btn blacklist">blacklist</button>
+        </div>
+        {% else %}
+        <p>No doctors registered</p>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('routes.admin_dashboard') }}"><button class="btn back">back</button></a>
+</div>
+</body>
+</html>

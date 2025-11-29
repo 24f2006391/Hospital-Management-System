@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Patients</title>
+    <style>
+        body { font-family:Arial; background:#f0f2f5 }
+        header { background:#2c3e50;color:white;padding:15px 20px }
+        .container { padding:20px }
+        .card { background:white;padding:15px;margin-bottom:20px;border-radius:6px;
+                box-shadow:0 0 6px rgba(0,0,0,.15) }
+        .btn { padding:6px 12px;border:none;border-radius:4px;cursor:pointer }
+        .delete { background:red;color:white }
+        .blacklist { background:gray;color:white }
+        .back { background:#2c3e50;color:white }
+    </style>
+</head>
+<body>
+<header><h2>Registered Patients</h2></header>
+<div class="container">
+<div class="card">
+{% for p in patients %}
+<div style="margin:6px 0">
+    {{ p.name }} ({{ p.email }})
+    <form action="{{ url_for('routes.admin_delete_patient') }}" method="POST" style="display:inline;">
+        <input type="hidden" name="user_id" value="{{ p.id }}">
+        <button class="btn delete">delete</button>
+    </form>
+    <button class="btn blacklist">blacklist</button>
+</div>
+{% else %}
+<p>No patients found</p>
+{% endfor %}
+</div>
+<a href="{{ url_for('routes.admin_dashboard') }}"><button class="btn back">back</button></a>
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Patient History</title>
+    <style>
+        body { font-family:Arial; background:#f0f2f5; margin:0; }
+        header { background:#2c3e50; color:white; padding:15px 20px; }
+        .container { padding:20px; }
+        .card { background:white; padding:15px; border-radius:6px;
+                box-shadow:0 0 6px rgba(0,0,0,0.15); }
+        input, textarea { width:95%; padding:6px; margin:4px 0; }
+        .btn { padding:6px 12px; border:none; border-radius:4px; cursor:pointer; }
+        .save { background:#28a745; color:white; }
+        .back { background:#2c3e50; color:white; margin-top:10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Update Patient History</h2>
+</header>
+
+<div class="container">
+    <div class="card">
+        <p><b>Patient Name:</b> {{ patient_name }}</p>
+        <p><b>Doctor Name:</b> Dr. {{ doctor_name }}</p>
+        <p><b>Department:</b> {{ specialization }}</p>
+        <hr>
+
+        <form method="POST" action="{{ url_for('routes.doctor_update_history', appointment_id=appointment_id) }}">
+            <input type="text" name="visit_type" value="{{ visit_type }}" placeholder="Visit Type (e.g., In-person)">
+            <input type="text" name="tests_done" value="{{ tests_done }}" placeholder="Tests Done">
+            <textarea name="diagnosis" placeholder="Diagnosis">{{ diagnosis }}</textarea>
+            <textarea name="prescription" placeholder="Prescription">{{ prescription }}</textarea>
+            <textarea name="medicines" placeholder="Medicines (Medicine 1, Medicine 2, ...)">{{ medicines }}</textarea>
+            <button class="btn save" type="submit">Save</button>
+        </form>
+
+        <a href="{{ url_for('routes.doctor_dashboard') }}">
+            <button class="btn back">back</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

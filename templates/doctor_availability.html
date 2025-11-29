@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Availability</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; }
+        .box { width: 750px; margin: 40px auto; background: white; padding: 25px;
+               border-radius: 8px; box-shadow: 0 0 6px rgba(0,0,0,0.15); }
+        h2 { margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #eee; padding: 10px; text-align: center; font-size: 17px; }
+        td { padding: 10px; text-align: center; font-size: 16px; }
+        .slot {
+            width: 150px; padding: 8px; border-radius: 6px;
+            text-align: center; cursor: pointer; font-weight: bold;
+        }
+        .on { background: #baf3c0; border: 2px solid #198754; color: #0a3d0f; }
+        .off { background: #ffc9c9; border: 2px solid #b11a1a; color: #6b0000; }
+        button {
+            margin-top: 25px; float: right; padding: 10px 26px; border-radius: 6px;
+            font-size: 17px; border: none; background: #2c3e50; color: white; cursor: pointer;
+        }
+        button:hover { background: #1b272f; }
+        .backbtn { margin-top: 25px; float: left; padding: 8px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+    <script>
+        function toggleSlot(btn) {
+            if (btn.classList.contains("on")) {
+                btn.classList.remove("on");
+                btn.classList.add("off");
+                btn.setAttribute("data-value", "0");
+            } else {
+                btn.classList.remove("off");
+                btn.classList.add("on");
+                btn.setAttribute("data-value", "1");
+            }
+        }
+        function beforeSubmit() {
+            document.querySelectorAll(".slot").forEach(function(el, index) {
+                let hidden = document.getElementById(el.dataset.hidden);
+                hidden.value = el.getAttribute("data-value");
+            });
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+<div class="box">
+    <h2>Doctor's Availability</h2>
+
+    <form method="POST" action="{{ url_for('routes.save_availability') }}" onsubmit="return beforeSubmit()">
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Morning Slot (08:00 – 12:00)</th>
+                <th>Evening Slot (04:00 – 09:00 PM)</th>
+            </tr>
+
+            {% for row in availability %}
+            <tr>
+                <td>
+                    {{ row.date }}
+                    <input type="hidden" name="date[]" value="{{ row.date }}">
+                </td>
+
+                <td>
+                    <div class="slot {% if row.morning %}on{% else %}off{% endif %}"
+                         onclick="toggleSlot(this)"
+                         data-hidden="m{{ loop.index }}"
+                         data-value="{{ 1 if row.morning else 0 }}">
+                        08:00 – 12:00
+                    </div>
+                    <input type="hidden" name="morning[]" id="m{{ loop.index }}">
+                </td>
+
+                <td>
+                    <div class="slot {% if row.evening %}on{% else %}off{% endif %}"
+                         onclick="toggleSlot(this)"
+                         data-hidden="e{{ loop.index }}"
+                         data-value="{{ 1 if row.evening else 0 }}">
+                        04:00 – 09:00 PM
+                    </div>
+                    <input type="hidden" name="evening[]" id="e{{ loop.index }}">
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <button type="button" class="backbtn" onclick="window.location.href='{{url_for('routes.doctor_dashboard')}}'">back</button>
+        <button type="submit" >save</button>
+    </form>
+</div>
+
+</body>
+</html>

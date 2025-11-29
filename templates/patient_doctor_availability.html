@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Availability</title>
+<style>
+body { font-family: Arial; background:#f6f6f6; }
+.container { padding:20px; }
+.section { background:white; padding:15px; border-radius:6px; }
+.slot-btn { width:100%; margin:3px 0; padding:6px; cursor:pointer; }
+.free { background:#27ae60; color:white; }
+.booked { background:#c0392b; color:white; }
+</style>
+</head>
+
+<body>
+<a href="{{ url_for('routes.patient_dashboard', dept_id=dept_id) }}">⬅ Back</a>
+
+<div class="container">
+<div class="section">
+    <h2>Doctor Availability</h2>
+
+    {% for entry in availability %}
+        <h4>{{ entry.date }}</h4>
+        {% for slot in entry.slots %}
+            {% if slot.available %}
+            <form method="POST" action="{{ url_for('routes.book_appointment') }}">
+                <input type="hidden" name="doctor_id" value="{{ doctor_id }}">
+                <input type="hidden" name="date" value="{{ entry.date }}">
+                <input type="hidden" name="time" value="{{ slot.time }}">
+                <button class="slot-btn free">{{ slot.time }} (Book)</button>
+            </form>
+            {% else %}
+                <button class="slot-btn booked" disabled>{{ slot.time }} (Booked)</button>
+            {% endif %}
+        {% endfor %}
+        <hr>
+    {% endfor %}
+</div>
+</div>
+
+</body>
+</html>

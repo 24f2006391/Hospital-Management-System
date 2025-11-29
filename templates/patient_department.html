@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Department</title>
+<style>
+body { font-family: Arial; background:#f6f6f6; }
+.container { padding:20px; }
+.section { background:white; padding:15px; border-radius:6px; }
+button { padding:6px 10px; cursor:pointer; }
+table { width:100%; border-collapse:collapse; }
+td, th { border:1px solid #ccc; padding:6px; text-align:center; }
+.back { margin-bottom:15px; display:inline-block; }
+</style>
+</head>
+
+<body>
+<a class="back" href="{{ url_for('routes.patient_dashboard') }}">⬅ Back</a>
+
+<div class="container">
+<div class="section">
+    <h2>{{ department.name }}</h2>
+    <p>{{ department.description }}</p>
+
+    <h3>Available Doctors</h3>
+    <table>
+        {% for doc in doctors %}
+        <tr>
+            <td>{{ doc.name }}</td>
+            <td>{{ doc.specialization }}</td>
+            <td><form method="GET" action="{{ url_for('routes.patient_doctor_availability') }}">
+                <input type="hidden" name="doctor_id" value="{{ doc.id }}">
+                <button>Check Availability</button>
+            </form></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</div>
+
+</body>
+</html>
