@@ -1,6 +1,7 @@
 from flask import Flask
-import models 
-from models import db
+from models import db , User
+from routes import auth_bp  # Import your routes
+
 
 app = Flask(__name__)
 
@@ -15,7 +16,8 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 # Initialize the database
 db.init_app(app)
 
-
+# Register the blueprint
+app.register_blueprint(auth_bp)
 
 
 
@@ -24,11 +26,11 @@ with app.app_context():
     db.create_all()
 
     # Check if admin exists
-    admin = models.User.query.filter_by(role="admin").first()
+    admin = User.query.filter_by(role="admin").first()
 
     # If no admin exists → create one
     if not admin:
-        new_admin = models.User(
+        new_admin = User(
             username="admin",
             email="admin@gmail.com",
             password="admin123",
